@@ -1,3 +1,5 @@
+"""Сервисный слой для расчёта стоимости и создания бронирований."""
+
 from app.models import Booking
 
 DISCOUNTS = {
@@ -8,6 +10,7 @@ DISCOUNTS = {
 
 
 def calculate_total(price: int, quantity: int) -> float:
+    """Рассчитывает итоговую стоимость билетов с учётом скидки."""
     if price <= 0:
         raise ValueError("Цена должна быть больше нуля")
 
@@ -28,6 +31,7 @@ def create_booking(
     price: int,
     quantity: int,
 ) -> Booking:
+    """Проверяет данные и создаёт новое бронирование."""
     if not name.strip():
         raise ValueError("Введите имя")
 
