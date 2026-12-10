@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">CINEMA<span>BOOK</span></div>
+    <nav>
+        <a href="#movies">Фильмы</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#my-bookings">Мои билеты</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="red-text">ТВОЙ МИР КИНО</p>
+        <h1>Большое кино.<br>Большие эмоции.</h1>
+        <p>Выбирай фильм и бронируй билеты онлайн.</p>
+        <a href="#movies" class="main-button">Выбрать фильм</a>
+    </div>
+</section>
+
+<section class="movies-section" id="movies">
+    <h2>Популярные фильмы</h2>
+
+    <div class="movie-list">
+        {% for movie in movies %}
+        <div class="movie-card">
+            <img src="{{ movie.image }}" alt="{{ movie.name }}">
+            <div class="movie-info">
+                <h3>{{ movie.name }}</h3>
+                <p>{{ movie.genre }}</p>
+                <p class="price">{{ movie.price }} ₸</p>
+                <a href="#booking" class="main-button">Забронировать</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="booking-section" id="booking">
+    <h2>Бронирование билетов</h2>
+
+    <form action="/book" method="POST">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+
+        <select name="movie_id" required>
+            <option value="">Выберите фильм</option>
+            {% for movie in movies %}
+            <option value="{{ movie.id }}">
+                {{ movie.name }} — {{ movie.price }} ₸
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="quantity" min="1"
+               max="10" placeholder="Количество билетов" required>
+
+        <button type="submit">Забронировать билет</button>
+    </form>
+</section>
+
+<section class="booking-section" id="my-bookings">
+    <h2>Мои бронирования</h2>
+
+    {% for booking in bookings %}
+    <div class="booking-card">
+        <h3>{{ booking.name }}</h3>
+        <p>Фильм: {{ booking.movie }}</p>
+        <p>Билетов: {{ booking.quantity }}</p>
+        <p>Стоимость: {{ booking.total }} ₸</p>
+    </div>
+    {% else %}
+    <p>Пока бронирований нет.</p>
+    {% endfor %}
+</section>
+
+<footer>
+    CINEMABOOK © 2026
+</footer>
+
+</body>
+</html>
