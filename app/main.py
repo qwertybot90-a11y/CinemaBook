@@ -1,3 +1,5 @@
+"""Точка входа веб-приложения CinemaBook."""
+
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from app.models import Movie
@@ -18,6 +20,7 @@ MOVIES = [
 
 @app.route("/")
 def index():
+    """Отображает главную страницу и список бронирований."""
     return render_template(
         "index.html",
         movies=MOVIES,
@@ -27,6 +30,7 @@ def index():
 
 @app.route("/book", methods=["POST"])
 def book():
+    """Обрабатывает отправку формы бронирования."""
     try:
         name = request.form.get("name", "")
         movie_id = int(request.form.get("movie_id", "0"))

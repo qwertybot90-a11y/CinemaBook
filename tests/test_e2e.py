@@ -1,7 +1,8 @@
-import pytest
 from threading import Thread
-from werkzeug.serving import make_server
+
+import pytest
 from playwright.sync_api import sync_playwright
+from werkzeug.serving import make_server
 
 from app.main import app
 from app.storage import clear_bookings
