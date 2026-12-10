@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>CinemaBook</h1>
+        <p>Бронируй билеты в кино онлайн</p>
+    </header>
+
+    <main>
+        <section class="movies">
+            <h2>Фильмы в прокате</h2>
+            <div class="movie-list">
+                {% for movie in movies %}
+                <article class="movie-card">
+                    <h3>{{ movie.name }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <p class="price">{{ movie.price }} ₸</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="booking">
+            <h2>Бронирование билетов</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('book') }}" method="POST">
+                <label for="name">Ваше имя</label>
+                <input id="name" type="text" name="name" required>
+
+                <label for="movie_id">Выберите фильм</label>
+                <select id="movie_id" name="movie_id" required>
+                    {% for movie in movies %}
+                    <option value="{{ movie.id }}">
+                        {{ movie.name }} — {{ movie.price }} ₸
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="quantity">Количество билетов</label>
+                <input id="quantity" type="number" name="quantity"
+                       min="1" max="20" value="1" required>
+
+                <button type="submit">Забронировать</button>
+            </form>
+        </section>
+
+        <section class="bookings">
+            <h2>Список бронирований</h2>
+
+            {% for booking in bookings %}
+            <article class="booking-card">
+                <p><strong>Имя:</strong> {{ booking.name }}</p>
+                <p><strong>Фильм:</strong> {{ booking.movie }}</p>
+                <p><strong>Билеты:</strong> {{ booking.quantity }}</p>
+                <p><strong>Итого:</strong> {{ booking.total }} ₸</p>
+            </article>
+            {% else %}
+            <p>Пока бронирований нет.</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
